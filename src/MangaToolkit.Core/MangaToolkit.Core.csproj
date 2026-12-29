@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Everything that is not UI: file handling, chapter logic, MangaDex, metadata. Kept free of WPF so
+       it can be unit-tested anywhere. The app itself (src/MangaToolkit) is Windows-only. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>MangaToolkit.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MangaToolkit.Tests" />
+  </ItemGroup>
+
+</Project>
