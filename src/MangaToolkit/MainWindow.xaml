@@ -27,6 +27,7 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
             <TextBlock Grid.Column="0" Text="Manga Toolkit" Style="{StaticResource AppTitle}" VerticalAlignment="Center"/>
@@ -52,6 +53,7 @@
             <ContentControl x:Name="BrowseHost" Grid.Column="4" Margin="14,0,0,0" VerticalAlignment="Center"/>
             <ToggleButton x:Name="Dark" Grid.Column="5" Style="{StaticResource Switch}" Content="Dark mode"
                           Margin="20,0,0,0" VerticalAlignment="Center"/>
+            <ContentControl x:Name="AboutHost" Grid.Column="6" Margin="14,0,0,0" VerticalAlignment="Center"/>
         </Grid>
 
         <Border Grid.Row="1" Style="{StaticResource Divider}"/>

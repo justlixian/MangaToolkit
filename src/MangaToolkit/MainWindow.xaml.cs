@@ -40,6 +40,7 @@ public partial class MainWindow : Window
         _cfg = Settings.LoadConfig();
 
         BrowseHost.Content = new MtButton("Browse", "outlined", command: Browse);
+        AboutHost.Content = new MtButton("About", "text", command: () => new AboutDialog(this).ShowDialog());
         var folder = Str("folder") ?? Str("root") ?? Settings.DefaultRoot;
         Folder.Text = folder.Length > 0 ? folder : Settings.DefaultRoot;
         Folder.TextChanged += (_, _) => FolderChanged?.Invoke();

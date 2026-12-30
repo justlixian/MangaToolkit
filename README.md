@@ -9,7 +9,7 @@ A C# port of the original Python/PySide6 app; see [PORTING.md](PORTING.md) for h
 | --- | --- |
 | **Rename & Merge** | Renames chapter files to `Chapter N.cbz` and merges chapters that were split into parts. Has a dry-run preview and rolls a merge back if it is cancelled. |
 | **Find Missing** | Scans each series folder and reports chapter numbers that are missing. |
-| **Covers** | Finds series that lack a cover and downloads covers from MangaDex into each series' `Covers` folder. |
+| **Covers** | Downloads missing volume covers from MangaDex into each series' `Covers` folder, without overwriting existing files. |
 | **Editor** | Opens `.cbz` files as a page grid: delete, edit, reorder pages, undo, and save back. |
 | **Metadata** | Looks up series info in a local Mangabaka dump and writes `ComicInfo.xml` into each `.cbz`. |
 
@@ -86,6 +86,22 @@ src/MangaToolkit.Core/       non-UI logic: settings, SafeZip, chapters, MangaDex
 src/MangaToolkit/            the WPF app (-> MangaToolkit.exe)
 tests/MangaToolkit.Tests/    xUnit tests (reference Core only)
 ```
+
+## Credits
+
+Based on:
+
+- [its-Goose/CBZ-Editor](https://github.com/its-Goose/CBZ-Editor): the Editor screen (MIT).
+- [gonssalu/mangadex-cover-scraper](https://github.com/gonssalu/mangadex-cover-scraper): the Covers screen (MIT).
+- [Ark1369/CBZ-Metadata-Manager](https://github.com/Ark1369/CBZ-Metadata-Manager): the Metadata screen (MIT).
+
+Data and services:
+
+- [MangaBaka](https://mangabaka.org): the series database.
+- [MangaDex](https://mangadex.org): cover art.
+- [AniList](https://anilist.co): creator credits.
+
+The MIT notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 
