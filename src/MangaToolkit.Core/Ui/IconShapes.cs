@@ -24,6 +24,20 @@ public static class IconShapes
 
     private static Point[] Line(params (double X, double Y)[] pts) => pts.Select(p => P(p.X, p.Y)).ToArray();
 
+    /// <summary>A closed outline with eight teeth.</summary>
+    private static Point[] Gear()
+    {
+        var points = new List<Point>();
+        for (var tooth = 0; tooth < 8; tooth++)
+            foreach (var (angle, r) in new[] { (-16.0, 7.0), (-9.0, 9.5), (9.0, 9.5), (16.0, 7.0) })
+            {
+                var a = (tooth * 45 + angle) * Math.PI / 180.0;
+                points.Add(P(12 + r * Math.Cos(a), 12 + r * Math.Sin(a)));
+            }
+        points.Add(points[0]);
+        return points.ToArray();
+    }
+
     public static readonly IReadOnlyDictionary<string, IReadOnlyList<Point[]>> All = new Dictionary<string, IReadOnlyList<Point[]>>
     {
         ["folder"] = new[] { Line((3.0, 7.0), (9.5, 7.0), (11.5, 9.5), (21.0, 9.5), (21.0, 19.0), (3.0, 19.0), (3.0, 7.0)) },
@@ -47,6 +61,7 @@ public static class IconShapes
         ["check_circle"] = new[] { Arc(12, 12, 9, 0, 360, 48), Line((8, 12.5), (11, 15.5), (16, 9)) },
         ["alert"] = new[] { Line((12.0, 4.0), (21.0, 20.0), (3.0, 20.0), (12.0, 4.0)), Line((12.0, 10.0), (12.0, 14.0)), Line((12.0, 17.0), (12.0, 17.2)) },
         ["image"] = new[] { Line((4.0, 5.0), (20.0, 5.0), (20.0, 19.0), (4.0, 19.0), (4.0, 5.0)), Line((4.0, 16.0), (9.0, 11.0), (13.0, 15.0), (15.0, 13.0), (20.0, 18.0)) },
+        ["gear"] = new[] { Gear(), Arc(12, 12, 3, 0, 360, 24) },
         ["chev_d"] = new[] { Line((6.0, 9.0), (12.0, 15.0), (18.0, 9.0)) },
     };
 }

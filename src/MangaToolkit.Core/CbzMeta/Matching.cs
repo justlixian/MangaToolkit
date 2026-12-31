@@ -23,6 +23,7 @@ public static class Matching
         cleaned = Constants.ParenContentPattern.Replace(cleaned, "");
         cleaned = Constants.VolumePattern.Replace(cleaned, "");
         cleaned = Constants.ChapterPattern.Replace(cleaned, "");
+        cleaned = Constants.IssuePattern.Replace(cleaned, "");
         return Constants.WhitespacePattern.Replace(cleaned, " ").Trim();
     }
 

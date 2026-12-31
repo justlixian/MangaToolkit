@@ -102,10 +102,43 @@ public static class Theme
 
     public static IReadOnlyDictionary<string, (string Background, string Text)> FlagStyle => Flags[_name];
 
+    /// <summary>True in the "Windows native" UI mode.</summary>
+    public static bool Native { get; private set; }
+
+    private static string _lightAccent = "", _darkAccent = "";
+
+    /// <summary>Use Windows-like surfaces and the system accent colour. Call before the first <see cref="Set"/>.</summary>
+    public static void UseNative(string lightAccent, string darkAccent)
+    {
+        Native = true;
+        _lightAccent = lightAccent;
+        _darkAccent = darkAccent;
+    }
+
+    private static IReadOnlyDictionary<string, string> NativeColors(string name)
+    {
+        var dark = name == "dark";
+        var c = new Dictionary<string, string>(Themes[name])
+        {
+            ["SURFACE"] = dark ? "#202020" : "#F3F3F3",
+            ["SURFACE_LOW"] = dark ? "#272727" : "#F9F9F9",
+            ["SURFACE_C"] = dark ? "#2B2B2B" : "#FBFBFB",
+            ["SURFACE_HIGH"] = dark ? "#323232" : "#F6F6F6",
+            ["SURFACE_HIGHEST"] = dark ? "#3A3A3A" : "#EBEBEB",
+            ["OUTLINE_VAR"] = dark ? "#3D3D3D" : "#E0E0E0",
+            ["PRIMARY"] = dark ? _darkAccent : _lightAccent,
+            ["ON_PRIMARY"] = dark ? "#000000" : "#FFFFFF",
+            ["INV_PRIMARY"] = dark ? _lightAccent : _darkAccent,
+        };
+        c["SECONDARY_CONT"] = Blend(c["SURFACE"], c["PRIMARY"], .22);
+        c["PRIMARY_CONT"] = Blend(c["SURFACE"], c["PRIMARY"], .34);
+        return c;
+    }
+
     public static void Set(string name)
     {
         _name = name;
-        _colors = Themes[name];
+        _colors = Native ? NativeColors(name) : Themes[name];
         Changed?.Invoke(name);
     }
 

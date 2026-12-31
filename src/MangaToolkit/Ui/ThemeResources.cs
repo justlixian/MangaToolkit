@@ -51,6 +51,11 @@ public static class ThemeResources
         var offFg = Theme.Blend(S, ON, .38);
 
         foreach (var (key, hex) in t) r[key] = Brush(hex);
+        r["Radius.Medium"] = new CornerRadius(Theme.Native ? 8 : 12);
+        r["Radius.Large"] = new CornerRadius(Theme.Native ? 8 : 16);
+        r["Radius.Help"] = new CornerRadius(Theme.Native ? 8 : 20);
+        r["Radius.XLarge"] = new CornerRadius(Theme.Native ? 8 : 24);
+        r["Radius.Bar"] = new CornerRadius(Theme.Native ? 8 : 28);
         r["OFF_BG"] = Brush(offBg);
         r["OFF_FG"] = Brush(offFg);
         r["Hover06"] = Brush(Theme.Blend(S, ON, .06));

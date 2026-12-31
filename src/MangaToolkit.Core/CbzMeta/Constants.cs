@@ -245,6 +245,7 @@ public static class Constants
     public static readonly Regex SeasonPattern = new(@"s(?:eason)?\.?\s*(\d+(?:\.\d+)*(?:-\d+(?:\.\d+)*)?)", Opts | RegexOptions.IgnoreCase);
     public static readonly Regex ChapterPattern = new(@"\bc(?:h(?:ap(?:ter)?)?)?\.?\s*(\d+(?:\.\d+)*(?:-\d+(?:\.\d+)*)?)", Opts | RegexOptions.IgnoreCase);
     public static readonly Regex EpisodePattern = new(@"\be(?:p(?:isode)?)?\.?\s*(\d+(?:\.\d+)*(?:-\d+(?:\.\d+)*)?)", Opts | RegexOptions.IgnoreCase);
+    public static readonly Regex IssuePattern = new(@"\bissue\.?\s*#?\s*(\d+(?:\.\d+)*(?:-\d+(?:\.\d+)*)?)", Opts | RegexOptions.IgnoreCase);
     public static readonly Regex HtmlTagPattern = new(@"<[^>]+>", Opts);
     public static readonly Regex WhitespacePattern = new(@"\s+", Opts);
     public static readonly Regex NewlineCleanupPattern = new(@"\n\s*\n\s*\n+", Opts);
@@ -264,6 +265,7 @@ public static class Constants
         new Regex(@"^(.*?)\s*(?<![A-Za-z])(?:v|vol)\.?\s*\d+(?:\.\d+)?", Opts | RegexOptions.IgnoreCase),
         new Regex(@"^(.*?)\s*volume\.?\s*\d+(?:\.\d+)?", Opts | RegexOptions.IgnoreCase),
         new Regex(@"^(.*?)\s*(?<![A-Za-z])ch(?:apter)?\.?\s*\d+(?:\.\d+)?", Opts | RegexOptions.IgnoreCase),
+        new Regex(@"^(.*?)\s*(?<![A-Za-z])issue\.?\s*#?\s*\d+(?:\.\d+)?", Opts | RegexOptions.IgnoreCase),
         new Regex(@"^(.*?)\s*(?<![A-Za-z])v\.?\s*\d+", Opts | RegexOptions.IgnoreCase),
         new Regex(@"^(.*?)\s+(?:S\d+|SS\d*)\s+C\d+(?:\.\d+)?", Opts | RegexOptions.IgnoreCase),
         new Regex(@"^(.*?)\s+(?:S\d+|SS\d*)(?:\s|$|\-)", Opts | RegexOptions.IgnoreCase),

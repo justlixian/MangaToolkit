@@ -834,11 +834,14 @@ public static partial class Dump
             var noExt = Util.SplitExt(baseName).Root;
             var chapterMatch = Constants.ChapterPattern.Match(noExt);
             var episodeMatch = Constants.EpisodePattern.Match(noExt);
+            var issueMatch = Constants.IssuePattern.Match(noExt);
             if (chapterMatch.Success) chapterNumber = chapterMatch.Groups[1].Value;
+            else if (issueMatch.Success) chapterNumber = issueMatch.Groups[1].Value;
             else if (episodeMatch.Success) chapterNumber = episodeMatch.Groups[1].Value;
 
             filenameTitle = Constants.ExtensionPattern.Replace(baseName, "");
             filenameTitle = Constants.ChapterPattern.Replace(filenameTitle, "");
+            filenameTitle = Constants.IssuePattern.Replace(filenameTitle, "");
             filenameTitle = Constants.VolumePattern.Replace(filenameTitle, "");
             filenameTitle = Constants.BracketContentPattern.Replace(filenameTitle, "");
             filenameTitle = Constants.ParenContentPattern.Replace(filenameTitle, "");

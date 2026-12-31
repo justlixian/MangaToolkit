@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using MangaToolkit.CbzMeta;
 using MangaToolkit.Editor;
 using MangaToolkit.Tabs;
@@ -10,7 +11,7 @@ using MangaToolkit.Ui;
 
 namespace MangaToolkit;
 
-// The main window (was app.py): one top line (title, screen drop-down, shared parent folder, dark mode) and the
+// The main window (was app.py): one top line (title, screen drop-down, shared parent folder, settings) and the
 // selected screen filling everything below it.
 //
 //   Rename & Merge  rename .cbz files to "Chapter N.cbz" and merge split chapters
@@ -39,13 +40,15 @@ public partial class MainWindow : Window
         Title = $"Manga Toolkit {AppVersion.Current}";
         _cfg = Settings.LoadConfig();
 
+        if (Theme.Native) FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
+        UiMode = Str("uiMode") == "native" ? "native" : "classic";
+        SettingsHost.Content = new MtButton("Settings", "text", icon: "gear",
+                                            command: () => new AppSettingsDialog(this).ShowDialog());
         BrowseHost.Content = new MtButton("Browse", "outlined", command: Browse);
         AboutHost.Content = new MtButton("About", "text", command: () => new AboutDialog(this).ShowDialog());
         var folder = Str("folder") ?? Str("root") ?? Settings.DefaultRoot;
         Folder.Text = folder.Length > 0 ? folder : Settings.DefaultRoot;
         Folder.TextChanged += (_, _) => FolderChanged?.Invoke();
-        Dark.IsChecked = Theme.Current == "dark";
-        Dark.Click += (_, _) => ApplyTheme(Dark.IsChecked == true ? "dark" : "light");
 
         Rename = new RenamePage(this, _cfg);
         Missing = new MissingPage(this, _cfg);
@@ -75,6 +78,12 @@ public partial class MainWindow : Window
     /// <summary>Raised whenever the shared parent folder text changes.</summary>
     public event Action? FolderChanged;
 
+    /// <summary>The chosen UI mode, "classic" or "native". A change takes effect at the next start.</summary>
+    public string UiMode { get; private set; }
+
+    /// <summary>Set by <see cref="Restart"/>; the app starts itself again once this window has closed.</summary>
+    public bool RestartRequested { get; private set; }
+
     public RenamePage Rename { get; }
     public MissingPage Missing { get; }
     public CoversPage Covers { get; }
@@ -94,9 +103,22 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------ theme
 
-    private void ApplyTheme(string name)
+    public void SetUiMode(string mode)
+    {
+        UiMode = mode;
+        Persist();
+    }
+
+    public void Restart()
+    {
+        RestartRequested = true;
+        Close();
+    }
+
+    public void ApplyTheme(string name)
     {
         Theme.Set(name);                                            // ThemeResources re-fills the brushes on this
+        if (Theme.Native) App.ApplyNativeTheme();
         Widgets.RefreshIcons();
         foreach (var page in _pages) page.OnTheme();
         Widgets.SetTitleBar(this, name == "dark");
@@ -166,6 +188,7 @@ public partial class MainWindow : Window
         data["folder"] = FolderValue();
         data["tab"] = Nav.SelectedIndex;
         data["theme"] = Theme.Current;
+        data["uiMode"] = UiMode;
         data["geometry"] = _normalGeo;
         data["zoomed"] = WindowState == WindowState.Maximized;
         foreach (var page in _pages)

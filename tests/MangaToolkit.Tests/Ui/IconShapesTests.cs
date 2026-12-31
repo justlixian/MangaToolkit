@@ -10,7 +10,7 @@ public sealed class IconShapesTests
         var expected = new[]
         {
             "folder", "files", "check", "close", "arrow_r", "trash", "edit", "menu", "chev_l", "chev_r", "plus", "minus",
-            "flag", "undo", "refresh", "help", "circle", "check_circle", "alert", "image", "chev_d",
+            "flag", "undo", "refresh", "help", "circle", "check_circle", "alert", "image", "chev_d", "gear",
         };
         Assert.Equal(expected.Order().ToArray(), IconShapes.All.Keys.Order().ToArray());
     }

@@ -15,6 +15,8 @@ public sealed class FilenamesTests
     [InlineData("Naruto 3rd Volume.cbz", "3", null, "Naruto 3rd Volume")]
     [InlineData("Naruto Season 2.cbz", "2", null, "Naruto Season 2")]
     [InlineData("Series Name 2019.cbz", null, null, "Series Name")]    // a year ends the title
+    [InlineData("Batman Issue 1.cbz", null, "1", "Batman")]
+    [InlineData("Batman Issue #12.5.cbz", null, "12.5", "Batman")]
     [InlineData("Plain Name.cbz", null, null, "Plain Name")]
     [InlineData("Solo Leveling S01 C07.5.cbz", "01", "07.5", "Solo Leveling")]
     public void Volume_chapter_and_title_come_out_of_a_file_name(string file, string? volume, string? chapter, string title)

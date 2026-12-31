@@ -16,7 +16,7 @@ public static class Filenames
         Constants.ReversedVolumePattern, Constants.SeasonPattern,
     };
 
-    private static readonly Regex[] ChapterPatterns = { Constants.ChapterPattern, Constants.EpisodePattern };
+    private static readonly Regex[] ChapterPatterns = { Constants.ChapterPattern, Constants.IssuePattern, Constants.EpisodePattern };
 
     public static string? ExtractVolumeFromFilename(string filename) => FirstGroup(VolumePatterns, filename);
 

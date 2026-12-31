@@ -63,7 +63,10 @@ public sealed class MtButton : MtButtonBase, IIconOwner
     public void RefreshIcon()
     {
         if (IconName is null) return;
-        var color = IsEnabled ? Theme.Colors[IconColor.GetValueOrDefault(Kind, "PRIMARY")] : Icons.DisabledColor();
+        var key = IconColor.GetValueOrDefault(Kind, "PRIMARY");
+        if (Theme.Native)                                           // match the text of the stock buttons
+            key = Kind switch { "filled" or "fab" => "ON_PRIMARY", "danger" => "ERROR", _ => "ON_SURFACE" };
+        var color = IsEnabled ? Theme.Colors[key] : Icons.DisabledColor();
         _image.Source = Icons.Get(IconName, color);
     }
 
@@ -114,7 +117,9 @@ public sealed class MtIconButton : MtButtonBase, IIconOwner
 
     public void RefreshIcon()
     {
-        var color = IsEnabled ? Theme.Colors[IconColor.GetValueOrDefault(Kind, "ON_SURFACE_VAR")] : Icons.DisabledColor();
+        var key = IconColor.GetValueOrDefault(Kind, "ON_SURFACE_VAR");
+        if (Theme.Native && Kind is "tonal" or "danger") key = Kind == "tonal" ? "ON_SURFACE" : "ERROR";
+        var color = IsEnabled ? Theme.Colors[key] : Icons.DisabledColor();
         _image.Source = Icons.Get(IconName, color);
     }
 

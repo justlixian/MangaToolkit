@@ -18,7 +18,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- the top line: title, screen drop-down, shared parent folder, dark mode -->
+        <!-- the top line: title, screen drop-down, shared parent folder, settings -->
         <Grid Grid.Row="0" Margin="20,10,20,10">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -51,8 +51,7 @@
                 </TextBlock>
             </Grid>
             <ContentControl x:Name="BrowseHost" Grid.Column="4" Margin="14,0,0,0" VerticalAlignment="Center"/>
-            <ToggleButton x:Name="Dark" Grid.Column="5" Style="{StaticResource Switch}" Content="Dark mode"
-                          Margin="20,0,0,0" VerticalAlignment="Center"/>
+            <ContentControl x:Name="SettingsHost" Grid.Column="5" Margin="20,0,0,0" VerticalAlignment="Center"/>
             <ContentControl x:Name="AboutHost" Grid.Column="6" Margin="14,0,0,0" VerticalAlignment="Center"/>
         </Grid>
 
