@@ -3,7 +3,7 @@ using System.Windows.Controls;
 
 namespace MangaToolkit.Ui;
 
-/// <summary>The app settings: light/dark theme and UI mode.</summary>
+/// <summary>The app settings: light/dark theme, UI mode and About.</summary>
 public sealed class AppSettingsDialog : DialogWindow
 {
     public AppSettingsDialog(MainWindow owner) : base(owner, "Settings", minWidth: 380, width: 420)
@@ -23,8 +23,8 @@ public sealed class AppSettingsDialog : DialogWindow
 
         body.Children.Add(Heading("UI mode", top: 18));
         var mode = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch };
-        mode.Items.Add("Android style");                            // index 0 = "classic"
-        mode.Items.Add("Windows native");                           // index 1 = "native"
+        mode.Items.Add("Material You");                            // index 0 = "classic"
+        mode.Items.Add("WinUI");                           // index 1 = "native"
         mode.SelectedIndex = owner.UiMode == "native" ? 1 : 0;
         body.Children.Add(mode);
 
@@ -40,8 +40,13 @@ public sealed class AppSettingsDialog : DialogWindow
         };
         var close = new MtButton("Close", "filled") { IsCancel = true, IsDefault = true };
         close.Click += (_, _) => Close();
-        var buttons = Widgets.HStack(0, restart, close);
-        buttons.HorizontalAlignment = HorizontalAlignment.Right;
+        var about = new MtButton("About", "text") { HorizontalAlignment = HorizontalAlignment.Left };
+        about.Click += (_, _) => new AboutDialog(this).ShowDialog();
+        var right = Widgets.HStack(0, restart, close);
+        right.HorizontalAlignment = HorizontalAlignment.Right;
+        var buttons = new Grid();
+        buttons.Children.Add(about);
+        buttons.Children.Add(right);
         buttons.Margin = new Thickness(0, 20, 0, 0);
         body.Children.Add(buttons);
 

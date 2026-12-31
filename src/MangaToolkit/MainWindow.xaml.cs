@@ -45,7 +45,6 @@ public partial class MainWindow : Window
         SettingsHost.Content = new MtButton("Settings", "text", icon: "gear",
                                             command: () => new AppSettingsDialog(this).ShowDialog());
         BrowseHost.Content = new MtButton("Browse", "outlined", command: Browse);
-        AboutHost.Content = new MtButton("About", "text", command: () => new AboutDialog(this).ShowDialog());
         var folder = Str("folder") ?? Str("root") ?? Settings.DefaultRoot;
         Folder.Text = folder.Length > 0 ? folder : Settings.DefaultRoot;
         Folder.TextChanged += (_, _) => FolderChanged?.Invoke();
@@ -118,7 +117,6 @@ public partial class MainWindow : Window
     public void ApplyTheme(string name)
     {
         Theme.Set(name);                                            // ThemeResources re-fills the brushes on this
-        if (Theme.Native) App.ApplyNativeTheme();
         Widgets.RefreshIcons();
         foreach (var page in _pages) page.OnTheme();
         Widgets.SetTitleBar(this, name == "dark");

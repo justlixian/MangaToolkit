@@ -102,12 +102,12 @@ public static class Theme
 
     public static IReadOnlyDictionary<string, (string Background, string Text)> FlagStyle => Flags[_name];
 
-    /// <summary>True in the "Windows native" UI mode.</summary>
+    /// <summary>True in the WinUI mode.</summary>
     public static bool Native { get; private set; }
 
     private static string _lightAccent = "", _darkAccent = "";
 
-    /// <summary>Use Windows-like surfaces and the system accent colour. Call before the first <see cref="Set"/>.</summary>
+    /// <summary>Use WinUI-like surfaces and the system accent colour. Call before the first <see cref="Set"/>.</summary>
     public static void UseNative(string lightAccent, string darkAccent)
     {
         Native = true;
@@ -120,12 +120,15 @@ public static class Theme
         var dark = name == "dark";
         var c = new Dictionary<string, string>(Themes[name])
         {
-            ["SURFACE"] = dark ? "#202020" : "#F3F3F3",
-            ["SURFACE_LOW"] = dark ? "#272727" : "#F9F9F9",
-            ["SURFACE_C"] = dark ? "#2B2B2B" : "#FBFBFB",
-            ["SURFACE_HIGH"] = dark ? "#323232" : "#F6F6F6",
-            ["SURFACE_HIGHEST"] = dark ? "#3A3A3A" : "#EBEBEB",
-            ["OUTLINE_VAR"] = dark ? "#3D3D3D" : "#E0E0E0",
+            ["SURFACE"] = dark ? "#1C1C1C" : "#F3F3F3",
+            ["SURFACE_LOW"] = dark ? "#242424" : "#F9F9F9",
+            ["SURFACE_C"] = dark ? "#2B2B2B" : "#FFFFFF",
+            ["SURFACE_HIGH"] = dark ? "#333333" : "#FFFFFF",
+            ["SURFACE_HIGHEST"] = dark ? "#3D3D3D" : "#EBEBEB",
+            ["ON_SURFACE"] = dark ? "#FFFFFF" : "#1A1A1A",
+            ["ON_SURFACE_VAR"] = dark ? "#D6D6D6" : "#404040",
+            ["OUTLINE"] = dark ? "#9A9A9A" : "#767676",
+            ["OUTLINE_VAR"] = dark ? "#606060" : "#BDBDBD",
             ["PRIMARY"] = dark ? _darkAccent : _lightAccent,
             ["ON_PRIMARY"] = dark ? "#000000" : "#FFFFFF",
             ["INV_PRIMARY"] = dark ? _lightAccent : _darkAccent,

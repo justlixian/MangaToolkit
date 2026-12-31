@@ -36,11 +36,12 @@ public sealed class MtButton : MtButtonBase, IIconOwner
         Kind = kind;
         IconName = icon;
         Style = Widgets.StyleOf($"Btn.{kind}");
+        if (Theme.Native) CornerRadius = new CornerRadius(4);
         if (compact)
         {
             Height = 30;
             Padding = new Thickness(12, 0, 12, 0);
-            CornerRadius = new CornerRadius(8);
+            CornerRadius = new CornerRadius(Theme.Native ? 4 : 8);
         }
         if (command is not null) Click += (_, _) => command();
 
@@ -64,8 +65,7 @@ public sealed class MtButton : MtButtonBase, IIconOwner
     {
         if (IconName is null) return;
         var key = IconColor.GetValueOrDefault(Kind, "PRIMARY");
-        if (Theme.Native)                                           // match the text of the stock buttons
-            key = Kind switch { "filled" or "fab" => "ON_PRIMARY", "danger" => "ERROR", _ => "ON_SURFACE" };
+        if (Theme.Native && Kind is "tonal" or "outlined" or "text") key = "ON_SURFACE";    // as the text
         var color = IsEnabled ? Theme.Colors[key] : Icons.DisabledColor();
         _image.Source = Icons.Get(IconName, color);
     }
@@ -98,10 +98,11 @@ public sealed class MtIconButton : MtButtonBase, IIconOwner
         IconName = icon;
         Kind = kind;
         Style = Widgets.StyleOf($"Ico.{kind}");
+        if (Theme.Native) CornerRadius = new CornerRadius(4);
         if (compact)
         {
             Width = Height = 34;
-            CornerRadius = new CornerRadius(17);
+            CornerRadius = new CornerRadius(Theme.Native ? 4 : 17);
         }
         _image = new Image { Width = size, Height = size };
         Content = _image;
@@ -117,9 +118,7 @@ public sealed class MtIconButton : MtButtonBase, IIconOwner
 
     public void RefreshIcon()
     {
-        var key = IconColor.GetValueOrDefault(Kind, "ON_SURFACE_VAR");
-        if (Theme.Native && Kind is "tonal" or "danger") key = Kind == "tonal" ? "ON_SURFACE" : "ERROR";
-        var color = IsEnabled ? Theme.Colors[key] : Icons.DisabledColor();
+        var color = IsEnabled ? Theme.Colors[IconColor.GetValueOrDefault(Kind, "ON_SURFACE_VAR")] : Icons.DisabledColor();
         _image.Source = Icons.Get(IconName, color);
     }
 

@@ -63,11 +63,24 @@ public static class ThemeResources
 
         string Colour(string? name) => name is null ? "transparent" : t[name];
 
+        // corners by their Material You size; WinUI uses 8 for surfaces and 4 for controls
+        foreach (var size in new[] { 6, 8, 12, 16, 19, 20 })
+            r[$"R{size}"] = new CornerRadius(!Theme.Native ? size : size == 12 || size == 16 ? 8 : 4);
+        r["Surface.Border"] = Brush(Theme.Native ? t["OUTLINE_VAR"] : "transparent");
+        r["Surface.Thickness"] = new Thickness(Theme.Native ? 1 : 0);
+
         foreach (var (kind, bgName, fgName, borderName) in ButtonKinds)
         {
             var bg = Colour(bgName);
             var fg = t[fgName];
             var border = Colour(borderName);
+            if (Theme.Native && kind is "tonal" or "outlined" or "text")
+            {
+                // neutral buttons with a visible edge
+                fg = ON;
+                border = t[kind == "text" ? "OUTLINE_VAR" : "OUTLINE"];
+                if (kind == "tonal") bg = t["SURFACE_HIGHEST"];
+            }
             var hoverBase = bg != "transparent" ? bg : S;
             r[$"Btn.{kind}.Bg"] = Brush(bg);
             r[$"Btn.{kind}.Fg"] = Brush(fg);

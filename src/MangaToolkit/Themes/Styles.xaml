@@ -3,7 +3,8 @@
                     xmlns:ui="clr-namespace:MangaToolkit.Ui">
     <!--
         Styles shared by both UI modes (text, surfaces). The look of the controls is in Classic.xaml or
-        Native.xaml; App.xaml.cs merges one of the two at start-up. Colours and corner radii are
+        Classic.xaml; WinUI mode
+        adds Native.xaml on top of it. Colours and corner radii are
         {DynamicResource}s filled by ThemeResources.
     -->
 
@@ -36,10 +37,14 @@
 
     <!-- ===== surfaces ===== -->
     <Style x:Key="Card" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{DynamicResource Surface.Border}"/>
+        <Setter Property="BorderThickness" Value="{DynamicResource Surface.Thickness}"/>
         <Setter Property="Background" Value="{DynamicResource SURFACE_C}"/>
         <Setter Property="CornerRadius" Value="{DynamicResource Radius.Large}"/>
     </Style>
     <Style x:Key="Panel" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{DynamicResource Surface.Border}"/>
+        <Setter Property="BorderThickness" Value="{DynamicResource Surface.Thickness}"/>
         <Setter Property="Background" Value="{DynamicResource SURFACE_C}"/>
         <Setter Property="CornerRadius" Value="{DynamicResource Radius.XLarge}"/>
     </Style>
@@ -61,7 +66,7 @@
     </Style>
     <Style x:Key="Chip" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource SECONDARY_CONT}"/>
-        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="CornerRadius" Value="{DynamicResource R8}"/>
         <Setter Property="Padding" Value="11,4"/>
     </Style>
     <Style x:Key="Snack" TargetType="Border">
@@ -79,7 +84,7 @@
     <Style x:Key="Pill" TargetType="Border">
         <Setter Property="BorderBrush" Value="{DynamicResource OUTLINE}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="20"/>
+        <Setter Property="CornerRadius" Value="{DynamicResource R20}"/>
     </Style>
 
     <!-- ===== converters ===== -->
